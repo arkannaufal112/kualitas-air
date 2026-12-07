@@ -38,7 +38,17 @@ async function receiveSensorData(req, res, next) {
             });
         }
 
-        const { device_code, ...sensorData } = req.body;
+        // rssi & uptime_s dipakai untuk status online; tds & not_installed diabaikan
+        // (sensor TDS sudah dihapus) agar tidak ditolak validasi.
+        const {
+            device_code,
+            rssi,
+            uptime_s,
+            fault,
+            tds,
+            not_installed,
+            ...sensorData
+        } = req.body;
 
         // Validasi device_code.
         if (
@@ -79,6 +89,15 @@ async function receiveSensorData(req, res, next) {
             normalizedDeviceCode,
             sensorData
         );
+
+        // Perbarui info koneksi (last_seen, sinyal WiFi, uptime).
+        await recordHeartbeat(req.device.id, {
+            rssi: Number.isInteger(rssi) && rssi >= -127 && rssi <= 0 ? rssi : null,
+            uptimeS: Number.isInteger(uptime_s) && uptime_s >= 0 ? uptime_s : null,
+            fault: typeof fault === "string" && fault.trim() !== ""
+                ? fault.slice(0, 200)
+                : null
+        });
 
         // Kirim pembaruan ke client Socket.IO.
         emitSensorUpdate(result);
