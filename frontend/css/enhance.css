@@ -1,0 +1,225 @@
+/* =====================================================================
+   ENHANCE: status ESP32 online/offline + tampilan responsif
+   Dimuat SETELAH dashboard.css (menimpa aturan lama bila perlu).
+   ===================================================================== */
+
+:root {
+    --warning: #fbbf24;
+    --offline: #94a3b8;
+}
+
+html { -webkit-text-size-adjust: 100%; }
+body { overflow-x: hidden; }
+
+/* ---------- Titik & label status ---------- */
+.status-dot { flex: none; position: relative; }
+.status-dot.online   { background: var(--success); box-shadow: 0 0 0 0 rgba(52, 211, 153, .6); animation: pulse 2s infinite; }
+.status-dot.offline  { background: var(--danger); }
+.status-dot.unknown  { background: var(--offline); }
+
+.side-state.online  { color: var(--success); }
+.side-state.offline { color: var(--danger); }
+.side-state.unknown { color: var(--offline); }
+
+@keyframes pulse {
+    0%   { box-shadow: 0 0 0 0 rgba(52, 211, 153, .55); }
+    70%  { box-shadow: 0 0 0 8px rgba(52, 211, 153, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(52, 211, 153, 0); }
+}
+
+/* ---------- Pil koneksi di topbar ---------- */
+.conn-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 7px 13px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: var(--bg-input);
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+    transition: background .25s, border-color .25s, color .25s;
+}
+
+.conn-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--offline); }
+
+.conn-pill.online  { color: var(--success); border-color: rgba(52, 211, 153, .35); background: rgba(52, 211, 153, .08); }
+.conn-pill.online .conn-dot  { background: var(--success); animation: pulse 2s infinite; }
+.conn-pill.offline { color: var(--danger); border-color: rgba(248, 113, 113, .35); background: rgba(248, 113, 113, .08); }
+.conn-pill.offline .conn-dot { background: var(--danger); }
+.conn-pill.unknown { color: var(--offline); }
+
+/* ---------- Kartu status per perangkat (dashboard) ---------- */
+.device-strip {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 14px;
+    margin-bottom: 22px;
+}
+
+.strip-empty { color: var(--text-secondary); font-size: 13px; }
+
+.device-chip {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 16px 18px;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--offline);
+    border-radius: 13px;
+    transition: border-color .25s, background .25s;
+}
+
+.device-chip.online   { border-left-color: var(--success); background: linear-gradient(90deg, rgba(52, 211, 153, .07), var(--bg-card) 55%); }
+.device-chip.offline  { border-left-color: var(--danger);  background: linear-gradient(90deg, rgba(248, 113, 113, .07), var(--bg-card) 55%); }
+.device-chip.disabled { border-left-color: var(--offline); }
+
+.chip-dot { flex: none; width: 12px; height: 12px; border-radius: 50%; background: var(--offline); }
+.chip-dot.online  { background: var(--success); animation: pulse 2s infinite; }
+.chip-dot.offline { background: var(--danger); }
+
+.chip-body { flex: 1; min-width: 0; display: grid; gap: 4px; }
+.chip-title { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px; }
+.chip-title strong { font-size: 14px; }
+.chip-code { color: var(--text-secondary); font-size: 11px; font-family: ui-monospace, Consolas, monospace; }
+.chip-line { font-size: 12px; color: var(--text-secondary); }
+.chip-meta { font-size: 11px; color: #64748b; }
+.chip-fault { font-size: 11px; color: var(--warning); }
+
+.chip-state {
+    flex: none;
+    padding: 5px 11px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .5px;
+}
+.chip-state.online   { color: var(--success); background: rgba(52, 211, 153, .12); }
+.chip-state.offline  { color: var(--danger);  background: rgba(248, 113, 113, .12); }
+.chip-state.disabled { color: var(--offline); background: rgba(148, 163, 184, .12); }
+
+/* ---------- Data lama diredupkan saat ESP32 offline ---------- */
+.sensor-grid, .quality-section { transition: opacity .3s, filter .3s; }
+.sensor-grid.is-offline,
+.quality-section.is-offline { opacity: .45; filter: grayscale(.6); }
+
+.sensor-card { transition: transform .2s, border-color .2s; }
+.sensor-card:hover { transform: translateY(-2px); border-color: rgba(34, 211, 238, .35); }
+
+/* ---------- Badge koneksi di tabel perangkat ---------- */
+.conn-badge {
+    display: inline-block;
+    padding: 5px 11px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .4px;
+}
+.conn-badge.online  { color: var(--success); background: rgba(52, 211, 153, .12); }
+.conn-badge.offline { color: var(--danger);  background: rgba(248, 113, 113, .12); }
+.conn-sub { display: block; margin-top: 4px; color: var(--text-secondary); font-size: 10px; }
+
+/* ---------- Tablet ---------- */
+@media (max-width: 900px) {
+    .topbar { flex-wrap: wrap; }
+    .topbar-user { flex-wrap: wrap; }
+}
+
+/* ---------- Ponsel: sidebar jadi navigasi bawah ---------- */
+@media (max-width: 700px) {
+    .app-layout { flex-direction: column; }
+
+    .sidebar {
+        position: fixed;
+        inset: auto 0 0 0;
+        width: 100%;
+        min-width: 0;
+        height: calc(62px + env(safe-area-inset-bottom, 0px));
+        padding: 0 8px env(safe-area-inset-bottom, 0px);
+        flex-direction: row;
+        align-items: center;
+        border-right: 0;
+        border-top: 1px solid var(--border);
+        background: rgba(14, 25, 41, .96);
+        backdrop-filter: blur(10px);
+        z-index: 50;
+    }
+
+    .sidebar-brand, .sidebar-bottom, .menu-label { display: none; }
+
+    .sidebar-menu { display: flex; flex: 1; gap: 4px; justify-content: space-around; }
+
+    .menu-item {
+        flex: 1;
+        flex-direction: column;
+        gap: 3px;
+        margin: 0;
+        padding: 8px 4px;
+        font-size: 11px;
+        text-align: center;
+    }
+    .menu-item span { font-size: 18px; line-height: 1; }
+
+    .main-content { padding-bottom: calc(76px + env(safe-area-inset-bottom, 0px)); }
+
+    .topbar { padding: 14px 16px; min-height: 0; gap: 12px; }
+    .topbar-user { width: 100%; justify-content: space-between; gap: 8px; }
+    .topbar-user .user-avatar { order: 3; }
+    .topbar-user .logout-button { order: 4; }
+
+    .device-strip { grid-template-columns: 1fr; }
+    .device-chip { padding: 14px; }
+
+    .section-title { flex-direction: column; align-items: flex-start; }
+    .section-title select { width: 100%; }
+
+    .sample-form { grid-template-columns: 1fr 1fr; }
+    .sample-button { grid-column: 1 / -1; }
+
+    /* Tabel jadi kartu per baris */
+    .table-wrapper { overflow: visible; }
+    .table-wrapper table, .table-wrapper tbody, .table-wrapper tr, .table-wrapper td { display: block; width: 100%; }
+    .table-wrapper thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+
+    .table-wrapper tbody tr {
+        margin-bottom: 12px;
+        padding: 12px 14px;
+        background: var(--bg-input);
+        border: 1px solid var(--border);
+        border-radius: 11px;
+    }
+
+    .table-wrapper td {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+        padding: 7px 0;
+        border: 0;
+        font-size: 13px;
+        text-align: right;
+    }
+
+    .table-wrapper td::before {
+        content: attr(data-label);
+        color: var(--text-secondary);
+        font-size: 11px;
+        font-weight: 600;
+        text-align: left;
+    }
+
+    .table-wrapper td[colspan] { display: block; text-align: center; }
+    .table-wrapper td[colspan]::before { content: none; }
+}
+
+@media (max-width: 380px) {
+    .sample-form { grid-template-columns: 1fr; }
+    .conn-pill { font-size: 11px; padding: 6px 10px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .status-dot.online, .conn-pill.online .conn-dot, .chip-dot.online { animation: none; }
+    .sensor-card { transition: none; }
+}

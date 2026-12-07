@@ -1,0 +1,190 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0b1220">
+
+    <title>Audit Log | Water Quality Monitor</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/dashboard.css">
+    <link rel="stylesheet" href="../css/enhance.css">
+</head>
+<body>
+
+<div class="app-layout">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <div class="sidebar-brand">
+            <div class="brand-icon">💧</div>
+            <div>
+                <h2>Water<span>Monitor</span></h2>
+                <p>Monitoring System</p>
+            </div>
+        </div>
+
+        <div class="sidebar-menu">
+            <p class="menu-label">MENU UTAMA</p>
+
+            <a href="dashboard.html" class="menu-item">
+                <span>▦</span>
+                Dashboard
+            </a>
+
+            <a href="devices.html" class="menu-item">
+                <span>⌘</span>
+                Perangkat
+            </a>
+
+            <a href="audit-logs.html" class="menu-item active">
+                <span>≡</span>
+                Audit Log
+            </a>
+        </div>
+
+        <div class="sidebar-bottom">
+            <div class="system-status">
+                <span class="status-dot unknown" id="sideDot"></span>
+                <span class="side-label">ESP32</span>
+                <strong class="side-state unknown" id="sideStatus">Memeriksa...</strong>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <h1>Audit Log</h1>
+                <p>Pantau riwayat aktivitas pengguna dan sistem.</p>
+            </div>
+
+            <div class="topbar-user">
+                <div class="conn-pill unknown" id="connPill" role="status" aria-live="polite"><span class="conn-dot"></span><span class="conn-text">Memeriksa...</span></div>
+                
+                <div class="user-avatar">A</div>
+                <div class="user-info">
+                    <strong id="userName">Pengguna</strong>
+                    <span id="userRole">Administrator</span>
+                </div>
+                <button id="logoutButton" class="logout-button">
+                    Keluar
+                </button>
+            </div>
+        </header>
+
+        <div class="dashboard-content">
+
+            <!-- Heading -->
+            <section class="section-heading">
+                <div>
+                    <h2>Riwayat Aktivitas</h2>
+                    <p>Catatan aktivitas yang terekam di dalam sistem.</p>
+                </div>
+
+                <button id="refreshAuditLogs" class="refresh-button">
+                    ↻ Muat Ulang
+                </button>
+            </section>
+
+            <!-- Summary -->
+            <section class="audit-summary-grid">
+
+                <div class="device-summary-card">
+                    <span class="summary-label">Total Aktivitas</span>
+                    <strong id="totalAuditLogs">0</strong>
+                    <span class="summary-description">Catatan aktivitas</span>
+                </div>
+
+                <div class="device-summary-card">
+                    <span class="summary-label">Aktivitas di Halaman Ini</span>
+                    <strong id="visibleAuditLogs">0</strong>
+                    <span class="summary-description">Catatan yang ditampilkan</span>
+                </div>
+
+            </section>
+
+            <!-- Audit Table -->
+            <section class="table-section audit-table-section">
+
+                <div class="section-title">
+                    <div>
+                        <h2>Daftar Audit Log</h2>
+                        <p>Riwayat aktivitas berdasarkan waktu terbaru.</p>
+                    </div>
+
+                    <div class="audit-filter">
+                        <label for="auditFilter">Filter Aktivitas</label>
+
+                        <select id="auditFilter">
+                            <option value="ALL">Semua Aktivitas</option>
+                            <option value="LOGIN_SUCCESS">Login Berhasil</option>
+                            <option value="LOGIN_FAILED">Login Gagal</option>
+                            <option value="DEVICE_STATUS_CHANGED">
+                                Perubahan Status Perangkat
+                            </option>
+                        </select>
+                    </div>
+                </div>
+
+                <div id="auditMessage" class="device-message"></div>
+
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>No.</th>
+                                <th>Waktu</th>
+                                <th>Username</th>
+                                <th>Aktivitas</th>
+                                <th>Deskripsi</th>
+                                <th>IP Address</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="auditLogsTableBody">
+                            <tr>
+                                <td colspan="6">Memuat audit log...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Pagination -->
+                <div class="audit-pagination">
+                    <span id="paginationInfo">
+                        Menampilkan 0 dari 0 aktivitas
+                    </span>
+
+                    <div class="pagination-buttons">
+                        <button id="previousPage" disabled>
+                            ← Sebelumnya
+                        </button>
+
+                        <button id="nextPage" disabled>
+                            Berikutnya →
+                        </button>
+                    </div>
+                </div>
+
+            </section>
+
+            <footer class="dashboard-footer">
+                Water Quality Monitoring System © 2026
+            </footer>
+
+        </div>
+    </main>
+</div>
+
+<script src="../js/api.js"></script>
+<script src="../js/table-labels.js"></script>
+<script src="../js/device-status.js"></script>
+<script src="../js/audit-logs.js"></script>
+
+</body>
+</html>

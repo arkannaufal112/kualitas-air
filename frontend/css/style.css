@@ -1,0 +1,36 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    font-family: Inter, "Segoe UI", Arial, sans-serif;
+
+    color-scheme: dark;
+
+    --bg-primary: #0b1220;
+    --bg-card: #111c2e;
+    --bg-input: #0b1525;
+
+    --text-primary: #f1f5f9;
+    --text-secondary: #94a3b8;
+
+    --accent: #22d3ee;
+    --accent-hover: #06b6d4;
+
+    --border: #263449;
+    --danger: #f87171;
+    --success: #34d399;
+}
+
+body {
+    min-height: 100vh;
+    background: var(--bg-primary);
+    color: var(--text-primary);
+}
+
+button,
+input {
+    font: inherit;
+}

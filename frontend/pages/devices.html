@@ -1,0 +1,168 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0b1220">
+
+    <title>Perangkat | Water Quality Monitor</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/dashboard.css">
+    <link rel="stylesheet" href="../css/enhance.css">
+</head>
+<body>
+
+<div class="app-layout">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <div class="sidebar-brand">
+            <div class="brand-icon">💧</div>
+            <div>
+                <h2>Water<span>Monitor</span></h2>
+                <p>Monitoring System</p>
+            </div>
+        </div>
+
+        <div class="sidebar-menu">
+            <p class="menu-label">MENU UTAMA</p>
+
+            <a href="dashboard.html" class="menu-item">
+                <span>▦</span>
+                Dashboard
+            </a>
+
+            <a href="devices.html" class="menu-item active">
+                <span>⌘</span>
+                Perangkat
+            </a>
+
+            <a href="audit-logs.html" class="menu-item">
+                <span>≡</span>
+                Audit Log
+            </a>
+        </div>
+
+        <div class="sidebar-bottom">
+            <div class="system-status">
+                <span class="status-dot unknown" id="sideDot"></span>
+                <span class="side-label">ESP32</span>
+                <strong class="side-state unknown" id="sideStatus">Memeriksa...</strong>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <h1>Manajemen Perangkat</h1>
+                <p>Kelola perangkat IoT yang terhubung ke sistem.</p>
+            </div>
+
+            <div class="topbar-user">
+                <div class="conn-pill unknown" id="connPill" role="status" aria-live="polite"><span class="conn-dot"></span><span class="conn-text">Memeriksa...</span></div>
+                
+                <div class="user-avatar">P</div>
+                <div class="user-info">
+                    <strong id="userName">Pengguna</strong>
+                    <span id="userRole">Pengguna</span>
+                </div>
+                <button id="logoutButton" class="logout-button">
+                    Keluar
+                </button>
+            </div>
+        </header>
+
+        <div class="dashboard-content">
+
+            <!-- Heading -->
+            <section class="section-heading">
+                <div>
+                    <h2>Daftar Perangkat</h2>
+                    <p>Informasi seluruh perangkat sensor yang terdaftar.</p>
+                </div>
+
+                <button id="refreshDevices" class="refresh-button">
+                    ↻ Muat Ulang
+                </button>
+            </section>
+
+            <!-- Summary Cards -->
+            <section class="device-summary-grid">
+
+                <div class="device-summary-card">
+                    <span class="summary-label">Total Perangkat</span>
+                    <strong id="totalDevices">0</strong>
+                    <span class="summary-description">Perangkat terdaftar</span>
+                </div>
+
+                <div class="device-summary-card">
+                    <span class="summary-label">Perangkat Aktif</span>
+                    <strong id="activeDevices" class="active-number">0</strong>
+                    <span class="summary-description">Status aktif</span>
+                </div>
+
+                <div class="device-summary-card">
+                    <span class="summary-label">Perangkat Nonaktif</span>
+                    <strong id="inactiveDevices" class="inactive-number">0</strong>
+                    <span class="summary-description">Status nonaktif</span>
+                </div>
+
+            </section>
+
+            <!-- Device Table -->
+            <section class="table-section device-table-section">
+
+                <div class="section-title">
+                    <div>
+                        <h2>Informasi Perangkat</h2>
+                        <p>Daftar perangkat dan aktivitas terakhir.</p>
+                    </div>
+                </div>
+
+                <div id="deviceMessage" class="device-message"></div>
+
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>No.</th>
+                                <th>Nama Perangkat</th>
+                                <th>Kode Perangkat</th>
+                                <th>Lokasi</th>
+                                <th>Status</th>
+                                <th>Koneksi</th>
+                                <th>Terakhir Online</th>
+                                <th>Aksi</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="devicesTableBody">
+                            <tr>
+                                <td colspan="8">Memuat data perangkat...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+            </section>
+
+            <footer class="dashboard-footer">
+                Water Quality Monitoring System © 2026
+            </footer>
+
+        </div>
+    </main>
+</div>
+
+<script src="../js/api.js"></script>
+<script src="../js/table-labels.js"></script>
+<script src="../js/device-status.js"></script>
+<script src="../js/devices.js"></script>
+
+</body>
+</html>
