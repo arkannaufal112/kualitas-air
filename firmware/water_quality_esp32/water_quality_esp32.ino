@@ -35,7 +35,7 @@
 #define WIFI_PASSWORD   "uinsaizu#pbg"
 
 // Domain Vercel saja: tanpa https:// dan tanpa slash di akhir.
-#define SERVER_HOST     "monitoresp32.vercel.app"
+#define SERVER_HOST     "kualitas-air.vercel.app"
 #define USE_HTTPS       1          // 1 = Vercel (HTTPS 443). 0 = server lokal HTTP
 #define SERVER_PORT     3000       // dipakai hanya bila USE_HTTPS 0
 
